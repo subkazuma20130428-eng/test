@@ -10,11 +10,13 @@ def index3(request):
         params = {
             'title': title,
             'msg': msg,
+            'goto': 'next'
         }
     else:
         params = {
             'title': 'hello',
             'msg': 'これはサンプルで作ったhelloのページです',
+            'goto': 'next'
         }
     return render(request, 'hello/index.html', params)
 
@@ -40,3 +42,38 @@ def home2(request, id, name, age):
     return HttpResponse(res)
 def index(request):
     return render(request, 'hello/index.html')
+
+    params['goto'] = 'next'
+    return render(request, 'look_for_it/index.html', params)
+
+def next(request):
+    params = {
+        'title': 'おめでとう！',
+        'msg': '😊を３個見つけられましたね！',
+        'goto': 'index',
+    }
+    return render(request, 'hello/index.html', params)
+
+def test(request):
+    params = {
+        'title': 'testページ',
+        'msg': 'これはtestページです',
+        'numbers': [1, 2, 3, 4, 5],
+        'items': ['apple', 'carrot', 'banana', 'broccoli']
+    }
+    return render(request, 'hello/test.html',params)
+
+import random
+def look_for_it(request):
+    shuffle_list = list(range(500))
+    random.shuffle(shuffle_list)
+
+    params = {
+        'title': '😊をさがせ！',
+        'msg': '😊を3つさがしてね！',
+        'tachi': range(500),
+        'random_number1': shuffle_list[0],
+        'random_number2': shuffle_list[1],
+        'random_number3': shuffle_list[2],
+    }
+    return render(request, 'hello/look_for_it.html', params)

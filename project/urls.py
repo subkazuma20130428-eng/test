@@ -23,5 +23,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('666/', tutorial_app.home),
     path('<int:id>/<name>/<int:age>', tutorial_app.home2),
-    path('hello/', include('tutorial_app.urls')),
+    path('home/', include('tutorial_app.urls')),
 ]

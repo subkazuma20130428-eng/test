@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <meta charset="utf -8">
+        <title>探せ！！！</title>
+    </head>
+    <body>
+        <h1>😊を3つさがせ </h1>
+        
+        {% for num in tachi %}
+            {% if num == random_number1 or num == random_number2 or num == random_number3 %}
+                😊
+            {%else%}
+               <a href="{% url 'look_for_it' %}">😉</a>
+            {%endif%}
+        {% endfor %}
+                {{random_number1}} {{random_number2}} {{random_number3}}
+
+    </body>
+</html>
