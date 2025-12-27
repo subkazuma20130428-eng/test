@@ -1,0 +1,16 @@
+<html>
+    <head>
+        <meta charset="utf -8">
+        <title>探せ！！！</title>
+    </head>
+    <body>
+        <h1>😊をさがせ！[難易度選択]</h1>
+
+        <a href="{% url 'look_for_it' diff='easy' %}" style="font-size:50px;">・簡単</a><br>
+        <a href="{% url 'look_for_it' diff='normal' %}" style="font-size:50px;">・普通</a><br>
+        <a href="{% url 'look_for_it' diff='hard' %}" style="font-size:50px;">・難しい</a><br>
+        <a href="{% url 'look_for_it' diff='extreme' %}" style="font-size:50px;">・激ムズ</a><br>
+        <a href="{% url 'look_for_it' diff='hell' %}" style="font-size:50px;">・鬼</a><br>
+        <a href="{% url 'look_for_it' diff='lunatic' %}" style="font-size:50px;">・不可能</a>
+    </body>
+</html>

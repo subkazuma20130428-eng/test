@@ -4,16 +4,41 @@
         <title>探せ！！！</title>
     </head>
     <body>
-        <h1>😊を3つさがせ </h1>
+        <h1>😊を3つさがしてね(*>*)</h1>
         
         {% for num in tachi %}
             {% if num == random_number1 or num == random_number2 or num == random_number3 %}
-                😊
-            {%else%}
-               <a href="{% url 'look_for_it' %}">😉</a>
-            {%endif%}
+                <form action="{% url 'seikai' %}" method="post" style="display: inline">
+                    {% csrf_token %}
+                    <input name="seikainum" type="hidden" value="{{ num }}">
+                    <input name="count" type="hidden" value="{{ count }}">
+                    <input name="random_number1" type="hidden" value="{{ random_number1 }}">
+                    <input name="random_number2" type="hidden" value="{{ random_number2 }}">
+                    <input name="random_number3" type="hidden" value="{{ random_number3 }}">
+                    <input name="isNum1Correct" type="hidden" value="{{ isNum1Correct }}">
+                    <input name="isNum2Correct" type="hidden" value="{{ isNum2Correct }}">
+                    <input name="isNum3Correct" type="hidden" value="{{ isNum3Correct }}">
+                    <input name="diff" type="hidden" value="{{ diff }}">
+                    {%if isNum1Correct == 1 and num == random_number1 %} <input type="submit" class="example" value="😊">
+                    {%elif isNum2Correct == 1 and num == random_number2 %} <input type="submit" class="example" value="😊">
+                    {%elif isNum3Correct == 1 and num == random_number3 %} <input type="submit" class="example" value="😊">
+                    {% else %} <input type="submit" value="😊">
+                    {% endif %}
+                </form>
+            {% else %}
+               <form action="{% url 'zannnenn' %}" method="get" style="display: inline">
+                    <button type="submit">😉</button>
+                </form>
+            {% endif %}
         {% endfor %}
-                {{random_number1}} {{random_number2}} {{random_number3}}
+             
+            <h2>今までの正解数:{{ count }}</h2>
 
     </body>
 </html>
+
+<style>
+.example{
+    /*コレ*/background: rgb(255, 63, 63);
+}
+</style>

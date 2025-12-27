@@ -24,4 +24,5 @@ urlpatterns = [
     path('666/', tutorial_app.home),
     path('<int:id>/<name>/<int:age>', tutorial_app.home2),
     path('home/', include('tutorial_app.urls')),
+    path('', tutorial_app.index, name='main'),
 ]
