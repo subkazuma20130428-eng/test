@@ -4,7 +4,8 @@ from django.http import HttpResponse
 
 
 def index3(request):
-    return render(request, 'hello/home.html', params)
+    # `home.html` doesn't require a context dictionary, so render without params
+    return render(request, 'hello/home.html')
 
 def index2(request):
     params ={
